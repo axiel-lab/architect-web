@@ -12,14 +12,13 @@
       --paper: #f2f0e8;
       --acid: #d5ff3f;
       --blue: #514cff;
-      --muted: #85867e;
+      --muted: #77796f;
       --line: rgba(23, 24, 22, .2);
       --mono: "Courier New", monospace;
       --sans: Arial, Helvetica, sans-serif;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -36,73 +35,46 @@
       margin: 0 auto;
     }
 
-    .top {
+    header {
       height: 72px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       border-bottom: 1px solid var(--line);
     }
 
-    .name, .nav, .eyebrow, .tiny, .ticker {
-      font-family: var(--mono);
-      text-transform: uppercase;
-    }
-
     .name {
-      font-size: 12px;
+      font: 12px var(--mono);
+      text-transform: uppercase;
       letter-spacing: .04em;
       text-decoration: none;
     }
 
-    .nav {
-      display: flex;
-      gap: 24px;
-      font-size: 10px;
-    }
-
-    .nav a {
-      text-decoration: none;
-      opacity: .65;
-      transition: opacity .2s;
-    }
-
-    .nav a:hover { opacity: 1; }
-
     .hero {
       position: relative;
       min-height: min(740px, calc(100svh - 72px));
-      padding: 75px 0 58px;
+      padding: 70px 0 56px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
     }
 
-    .eyebrow {
+    h1 {
       position: relative;
       z-index: 2;
-      font-size: 10px;
-      letter-spacing: .12em;
-    }
-
-    .headline {
-      position: relative;
-      z-index: 2;
-      margin: 50px 0 30px;
-      max-width: 1000px;
+      margin: 60px 0 42px;
       font-size: clamp(76px, 14.7vw, 190px);
       font-weight: 800;
       line-height: .77;
       letter-spacing: -.105em;
     }
 
-    .headline span {
+    h1 span {
       display: block;
       color: var(--blue);
+      font-family: Georgia, serif;
       font-weight: 400;
       font-style: italic;
-      font-family: Georgia, serif;
       letter-spacing: -.095em;
       transform: translateX(8vw);
     }
@@ -110,27 +82,13 @@
     .hero-bottom {
       position: relative;
       z-index: 2;
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 32px;
+      max-width: 380px;
     }
 
     .intro {
-      max-width: 330px;
       margin: 0;
-      font-size: 15px;
-      line-height: 1.55;
-    }
-
-    .intro strong { font-weight: 700; }
-
-    .scroll {
-      font: 10px var(--mono);
-      text-transform: uppercase;
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 5px;
+      font-size: 17px;
+      line-height: 1.6;
     }
 
     .orbit {
@@ -160,10 +118,10 @@
 
     .orbit-dot {
       position: absolute;
-      width: 13px;
-      height: 13px;
       top: 14%;
       left: 20%;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: var(--acid);
       box-shadow: 0 0 0 7px rgba(213, 255, 63, .23);
@@ -182,90 +140,64 @@
       animation: counter 28s linear infinite;
     }
 
-    .ticker-wrap {
-      overflow: hidden;
-      background: var(--acid);
-      border-block: 1px solid var(--ink);
-    }
+    section { padding: 88px 0; }
 
-    .ticker {
-      display: flex;
-      width: max-content;
-      padding: 13px 0;
-      animation: ticker 24s linear infinite;
-      font-size: 11px;
-      letter-spacing: .08em;
-    }
-
-    .ticker span { padding-right: 28px; }
-
-    .section {
-      padding: 100px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-label {
-      margin: 0 0 42px;
-      font: 10px var(--mono);
-      text-transform: uppercase;
-      letter-spacing: .12em;
-    }
-
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 60px;
-    }
-
-    .about-title {
-      margin: 0;
-      max-width: 420px;
-      font-size: clamp(34px, 5vw, 62px);
-      line-height: .98;
+    .section-title {
+      max-width: 650px;
+      margin: 0 0 38px;
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 500;
       letter-spacing: -.075em;
+      line-height: 1;
     }
 
-    .about-copy {
-      max-width: 510px;
-      margin: 0;
-      font-size: clamp(18px, 2.4vw, 26px);
-      line-height: 1.4;
-      letter-spacing: -.04em;
-    }
+    .work-list { border-top: 1px solid var(--line); }
 
-    .skills {
+    .work {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 54px;
-      border-top: 1px solid var(--line);
+      grid-template-columns: 180px 1fr;
+      gap: 30px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .skill {
-      min-height: 115px;
-      padding: 18px 14px 18px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: clamp(16px, 2.3vw, 24px);
+    .work h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 500;
       letter-spacing: -.05em;
     }
 
-    .skill small {
-      display: block;
-      margin-bottom: 18px;
+    .work p {
+      max-width: 560px;
+      margin: 7px 0 0;
+      color: #62645d;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .work-label {
+      padding-top: 5px;
       color: var(--muted);
-      font: 9px var(--mono);
-      letter-spacing: .08em;
+      font: 10px var(--mono);
       text-transform: uppercase;
     }
 
+    .note {
+      max-width: 630px;
+      margin: 42px 0 0;
+      color: #62645d;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
     .contact {
-      padding: 95px 0 85px;
+      padding: 78px 0 82px;
       background: var(--blue);
       color: var(--paper);
     }
 
-    .contact .section-label { color: var(--acid); }
-
-    .contact-row {
+    .contact-inner {
       display: flex;
       align-items: end;
       justify-content: space-between;
@@ -310,20 +242,16 @@
 
     @keyframes turn { to { transform: rotate(360deg); } }
     @keyframes counter { to { transform: rotate(-360deg); } }
-    @keyframes ticker { to { transform: translateX(-50%); } }
 
     @media (max-width: 700px) {
       .shell { width: calc(100% - 34px); }
-      .hero { min-height: 680px; padding: 58px 0 40px; }
-      .headline { margin-top: 130px; font-size: clamp(72px, 17vw, 120px); }
-      .headline span { transform: translateX(4vw); }
+      .hero { min-height: 680px; padding: 56px 0 40px; }
+      h1 { margin-top: 130px; font-size: clamp(72px, 17vw, 120px); }
+      h1 span { transform: translateX(4vw); }
       .orbit { top: 14%; right: -16%; width: 260px; }
-      .hero-bottom { align-items: start; flex-direction: column; }
-      .section { padding: 72px 0; }
-      .about { grid-template-columns: 1fr; gap: 28px; }
-      .skills { grid-template-columns: 1fr 1fr; }
-      .skill { min-height: 100px; }
-      .contact-row { align-items: start; flex-direction: column; }
+      section { padding: 68px 0; }
+      .work { grid-template-columns: 1fr; gap: 10px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
       .contact h2 { font-size: clamp(56px, 15vw, 100px); }
     }
 
@@ -341,69 +269,66 @@
 </head>
 
 <body>
-  <header class="top shell">
+  <header class="shell">
     <a class="name" href="#">Ishrak Khan</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </header>
 
   <main>
     <section class="hero shell">
-      <div class="eyebrow">Developer · Python / JavaScript / Databases</div>
-
       <div class="orbit" aria-hidden="true">
         <span class="orbit-dot"></span>
         <span class="orbit-core">BUILD</span>
       </div>
 
-      <h1 class="headline">I write<br><span>software.</span></h1>
+      <h1>I write<br><span>software.</span></h1>
 
       <div class="hero-bottom">
         <p class="intro">
-          I’m Ishrak. I work with <strong>Python, JavaScript, and databases.</strong>
+          I’m Ishrak. I work with Python, JavaScript, and databases.
         </p>
-        <a class="scroll" href="#about">A little more about me ↓</a>
       </div>
     </section>
 
-    <div class="ticker-wrap" aria-hidden="true">
-      <div class="ticker">
-        <span>Python ✳ JavaScript ✳ Databases ✳</span>
-        <span>Python ✳ JavaScript ✳ Databases ✳</span>
-        <span>Python ✳ JavaScript ✳ Databases ✳</span>
-        <span>Python ✳ JavaScript ✳ Databases ✳</span>
-      </div>
-    </div>
+    <section class="shell reveal">
+      <h2 class="section-title">What I work on</h2>
 
-    <section class="section shell reveal" id="about">
-      <p class="section-label">01 / About</p>
+      <div class="work-list">
+        <article class="work">
+          <div class="work-label">Backend</div>
+          <div>
+            <h3>Python</h3>
+            <p>Writing code for the parts of an application users don’t see: the logic, data handling, and processes behind it.</p>
+          </div>
+        </article>
 
-      <div class="about">
-        <h2 class="about-title">Developer.<br>Still building.</h2>
-        <p class="about-copy">
-          I make software with Python and JavaScript, and work with databases.
-          This page is where I’ll share projects as I have them ready.
-        </p>
+        <article class="work">
+          <div class="work-label">Web</div>
+          <div>
+            <h3>JavaScript</h3>
+            <p>Building the interactive parts of websites and applications, and connecting them to the rest of the system.</p>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-label">Data</div>
+          <div>
+            <h3>Databases</h3>
+            <p>Organizing application data so it can be stored, found, and used reliably.</p>
+          </div>
+        </article>
       </div>
 
-      <div class="skills">
-        <div class="skill"><small>01</small>Python</div>
-        <div class="skill"><small>02</small>JavaScript</div>
-        <div class="skill"><small>03</small>Databases</div>
-      </div>
+      <p class="note">
+        I’m keeping this page focused on the tools I work with. I’ll add projects here when I have real work I’m ready to show.
+      </p>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="shell">
-        <p class="section-label">02 / Contact</p>
-        <div class="contact-row">
-          <h2>Say hello.</h2>
-          <a class="email" href="mailto:ishrakkhan380@gmail.com">
-            ishrakkhan380@gmail.com ↗
-          </a>
-        </div>
+    <section class="contact">
+      <div class="contact-inner shell">
+        <h2>Get in<br>touch.</h2>
+        <a class="email" href="mailto:ishrakkhan380@gmail.com">
+          ishrakkhan380@gmail.com ↗
+        </a>
       </div>
     </section>
   </main>
