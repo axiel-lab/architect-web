@@ -1,145 +1,109 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-season="autumn">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Ishrak Khan — software developer working with Python, JavaScript, and databases.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ishrak Khan, developer. Python, JavaScript and databases.">
   <meta name="theme-color" content="#0b0806">
   <title>Ishrak Khan — Developer</title>
   <link rel="icon" type="image/webp" href="favicon.webp">
   <link rel="apple-touch-icon" href="favicon.webp">
   <style>
+    /* the accent colour follows the season in the art, so the page and the scene stay in sync */
+    @property --accent { syntax: "<color>"; inherits: true; initial-value: #f0a030; }
+
     :root {
       --ink: #f1e6d2;
       --dim: #cdb99a;
       --accent: #f0a030;
       --line: rgba(241, 230, 210, .2);
       --mono: "Courier New", Courier, monospace;
+      transition: --accent 1.8s ease;
     }
-    
+    :root[data-season="winter"] { --accent: #a9d2f5; }
+    :root[data-season="summer"] { --accent: #9bd44f; }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: #0b0806; }
+    body { margin: 0; color: var(--ink); background: #0b0806; font-family: var(--mono); }
+    ::selection { background: var(--accent); color: #0b0806; }
 
-    html {
-      scroll-behavior: smooth;
-      background: #0b0806;
-    }
+    .shell { width: min(1280px, calc(100% - 52px)); margin: 0 auto; }
 
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: #0b0806;
-      font-family: var(--mono);
-    }
-
-    #c {
-      position: absolute;
-      z-index: 0;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      display: block;
-      pointer-events: none;
-    }
-
-    .shade {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(11, 8, 6, .58), rgba(11, 8, 6, .08) 78%),
-        linear-gradient(0deg, rgba(11, 8, 6, .72), transparent 46%);
-    }
-
-    .shell {
-      width: min(1280px, calc(100% - 52px));
-      margin: 0 auto;
-    }
-
-    header {
-      position: absolute;
-      z-index: 3;
-      top: 0;
-      left: 0;
-      right: 0;
+    .bar {
       height: 72px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       border-bottom: 1px solid rgba(241, 230, 210, .18);
     }
-
-    .name {
+    .bar a {
       color: var(--ink);
       font: 12px var(--mono);
       letter-spacing: .04em;
       text-decoration: none;
       text-transform: uppercase;
     }
+    .bar a:hover { color: var(--accent); }
 
-    .hero {
-      position: relative;
-      z-index: 0;
-      isolation: isolate;
-      overflow: hidden;
-      width: 100%;
-      min-height: min(780px, 100svh);
-      padding: 110px 0 56px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      background: #0b0806;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: min(1280px, calc(100% - 52px));
-      margin: 0 auto;
+    /* top of the page: words on the left, the whole scene on the right */
+    .top {
+      min-height: calc(100svh - 72px);
+      padding: 36px 0 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 56px;
+      align-items: end;
     }
 
     h1 {
       margin: 0 0 30px;
-      font-size: clamp(76px, 14.7vw, 190px);
+      font-size: clamp(54px, 7.4vw, 118px);
       font-weight: 700;
-      line-height: .77;
-      letter-spacing: -.105em;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+      line-height: .8;
+      letter-spacing: -.06em;
     }
-
     h1 span {
       display: block;
       color: var(--accent);
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 400;
       font-style: italic;
-      letter-spacing: -.095em;
-      transform: translateX(8vw);
+      letter-spacing: -.07em;
+      transform: translateX(.35em);
     }
+    .intro { max-width: 380px; margin: 0; color: var(--dim); font-size: 14px; line-height: 1.7; }
 
-    .hero-bottom {
-      max-width: 380px;
-    }
-
-    .intro {
-      margin: 0;
-      color: var(--dim);
-      font-size: 14px;
-      line-height: 1.7;
-      text-shadow: 0 1px 12px rgba(0, 0, 0, .8);
-    }
-
-    main > section:not(.hero) {
+    /* the art box keeps the exact shape the scene was drawn for (1 : 1.14), so nothing gets cropped or stretched */
+    .art { margin: 0; width: min(46vw, calc((100svh - 200px) / 1.14)); }
+    .frame {
       position: relative;
-      z-index: 2;
-      padding: 88px 0;
-      background: #11100e;
-      border-top: 1px solid var(--line);
+      width: 100%;
+      aspect-ratio: 100 / 114;
+      background: #0b0806;
+      border: 1px solid var(--line);
+      overflow: hidden;
     }
+    #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+      padding: 10px 2px 0;
+      color: var(--dim);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .hud b { color: var(--ink); font-weight: 400; }
+    #se { color: var(--accent); }
+
+    .band { padding: 88px 0; background: #11100e; border-top: 1px solid var(--line); }
 
     .section-title {
       max-width: 650px;
       margin: 0 0 38px;
-      color: var(--ink);
       font-size: clamp(32px, 5vw, 58px);
       font-weight: 500;
       letter-spacing: -.075em;
@@ -147,7 +111,6 @@
     }
 
     .work-list { border-top: 1px solid var(--line); }
-
     .work {
       display: grid;
       grid-template-columns: 180px 1fr;
@@ -155,57 +118,13 @@
       padding: 24px 0;
       border-bottom: 1px solid var(--line);
     }
+    .work h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.05em; }
+    .work p { max-width: 560px; margin: 7px 0 0; color: var(--dim); font-size: 13px; line-height: 1.7; }
+    .work-label { padding-top: 5px; color: var(--accent); font: 10px var(--mono); text-transform: uppercase; }
 
-    .work h3 {
-      margin: 0;
-      color: var(--ink);
-      font-size: 22px;
-      font-weight: 500;
-      letter-spacing: -.05em;
-    }
-
-    .work p {
-      max-width: 560px;
-      margin: 7px 0 0;
-      color: var(--dim);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .work-label {
-      padding-top: 5px;
-      color: var(--dim);
-      font: 10px var(--mono);
-      text-transform: uppercase;
-    }
-
-    .note {
-      max-width: 630px;
-      margin: 42px 0 0;
-      color: var(--dim);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .contact {
-      background: #0b0a09 !important;
-    }
-
-    .contact-inner {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 30px;
-    }
-
-    .contact h2 {
-      margin: 0;
-      color: var(--ink);
-      font-size: clamp(50px, 10vw, 125px);
-      line-height: .82;
-      letter-spacing: -.1em;
-    }
-
+    .contact { background: #0b0a09; }
+    .contact-inner { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .contact h2 { margin: 0; font-size: clamp(50px, 10vw, 125px); line-height: .82; letter-spacing: -.1em; }
     .email {
       flex: 0 0 auto;
       padding-bottom: 7px;
@@ -214,12 +133,9 @@
       font: 11px var(--mono);
       text-decoration: none;
     }
-
-    .email:hover, .name:hover { color: #ffd27b; }
+    .email:hover { color: var(--ink); }
 
     footer {
-      position: relative;
-      z-index: 2;
       min-height: 65px;
       display: flex;
       align-items: center;
@@ -227,93 +143,73 @@
       color: var(--dim);
       font: 9px var(--mono);
       text-transform: uppercase;
-      background: #0b0806;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 860px) {
       .shell { width: calc(100% - 34px); }
-      header { height: 64px; }
-      .hero {
-        min-height: 100svh;
-        padding: 96px 0 40px;
-      }
-      .hero-content { width: calc(100% - 34px); }
-      h1 {
-        margin-bottom: 28px;
-        font-size: clamp(72px, 17vw, 120px);
-      }
-      h1 span { transform: translateX(4vw); }
-      main > section:not(.hero) { padding: 68px 0; }
+      .bar { height: 64px; }
+      .top { grid-template-columns: 1fr; min-height: 0; gap: 34px; padding-top: 22px; }
+      .art { order: -1; width: 100%; max-width: 560px; }
+      h1 { font-size: clamp(60px, 17vw, 110px); }
+      .band { padding: 68px 0; }
       .work { grid-template-columns: 1fr; gap: 10px; }
-      .contact-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .contact h2 { font-size: clamp(56px, 15vw, 100px); }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; }
+      :root { transition: none; }
     }
   </style>
 </head>
 
 <body>
+  <header class="bar shell">
+    <a href="#top">Ishrak Khan</a>
+    <a href="#contact">Say hi</a>
+  </header>
+
   <main>
-    <section class="hero" id="top">
-      <canvas id="c" aria-hidden="true"></canvas>
-      <div class="shade" aria-hidden="true"></div>
-      <header class="shell">
-        <a class="name" href="#top">Ishrak Khan</a>
-      </header>
-      <div class="hero-content">
+    <section class="top shell" id="top">
+      <div class="words">
         <h1>I write<br><span>software.</span></h1>
-        <div class="hero-bottom">
-          <p class="intro">
-            I’m Ishrak. I work with Python, JavaScript, and databases.
-          </p>
+        <p class="intro">Hi, I’m Ishrak. I mostly work with Python, JavaScript and databases, and I like building things that keep working after I close the laptop.</p>
+      </div>
+
+      <figure class="art">
+        <div class="frame"><canvas id="c" role="img" aria-label="A lakeside swing drawn in text characters, going through autumn, winter and summer"></canvas></div>
+        <figcaption class="hud">
+          <span id="se">autumn</span>
+          <span>sparkles <b id="sp">0</b></span>
+          <span>leaves <b id="lv">0</b></span>
+          <span>swing <b id="sw">0</b>°</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="band">
+      <div class="shell">
+        <h2 class="section-title">What I work with</h2>
+        <div class="work-list">
+          <article class="work">
+            <div class="work-label">Backend</div>
+            <div><h3>Python</h3><p>The part nobody sees: the rules, the logic, and what happens when someone presses the button.</p></div>
+          </article>
+          <article class="work">
+            <div class="work-label">Web</div>
+            <div><h3>JavaScript</h3><p>Making a page respond when you click, type or scroll, so it feels like it’s paying attention.</p></div>
+          </article>
+          <article class="work">
+            <div class="work-label">Data</div>
+            <div><h3>Databases</h3><p>Where everything ends up. I try to get the structure right before the data piles up.</p></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="shell">
-      <h2 class="section-title">What I work on</h2>
-
-      <div class="work-list">
-        <article class="work">
-          <div class="work-label">Backend</div>
-          <div>
-            <h3>Python</h3>
-            <p>Building the logic behind applications.</p>
-          </div>
-        </article>
-
-        <article class="work">
-          <div class="work-label">Web</div>
-          <div>
-            <h3>JavaScript</h3>
-            <p>Making websites interactive.</p>
-          </div>
-        </article>
-
-        <article class="work">
-          <div class="work-label">Data</div>
-          <div>
-            <h3>Databases</h3>
-            <p>Storing and working with application data.</p>
-          </div>
-        </article>
-      </div>
-
-    </section>
-
-    <section class="contact">
+    <section class="band contact" id="contact">
       <div class="contact-inner shell">
-        <h2>Get in<br>touch.</h2>
-        <a class="email" href="mailto:ishrakkhan380@gmail.com">
-          ishrakkhan380@gmail.com ↗
-        </a>
+        <h2>Say hi<br>anytime.</h2>
+        <a class="email" href="mailto:ishrakkhan380@gmail.com">ishrakkhan380@gmail.com ↗</a>
       </div>
     </section>
   </main>
@@ -323,31 +219,28 @@
     <span>© <span id="year"></span></span>
   </footer>
 
-  <div hidden>
-    <span id="tt"></span><span id="se"></span><span id="sp"></span>
-    <span id="lv"></span><span id="sw"></span><span id="fp"></span>
-    <pre id="src"></pre>
-  </div>
-
   <script>
 (function(){
-var COLS=88,ROWS=68,R=0.42,CYCLE=32;
-var cv=document.getElementById("c"),ctx=cv.getContext("2d");
-var W,H,cw,chh;
+// scene is drawn for a fixed 1 : 1.14 box (see .frame in the css)
+var R=1.14, CELL=5.2, CYCLE=30;
+var cv=document.getElementById("c"), ctx=cv.getContext("2d"), box=cv.parentElement;
+var W=0,H=0,COLS=0,ROWS=0,cw=0,chh=0,CR,CG,CB,GI,SR,SG,SB;
+var P=[], accL=0, accS=0, t=3, lastSeason="";
+var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function fit(){
-  var dpr=Math.min(window.devicePixelRatio||1,2);
-  var bounds=cv.parentElement.getBoundingClientRect();
-  W=bounds.width;H=bounds.height;R=H/W;
-  COLS=Math.max(80,Math.min(140,Math.round(W/6)));ROWS=Math.max(24,Math.round(COLS*R/1.527));
-  N=COLS*ROWS;CR=new Uint8Array(N);CG=new Uint8Array(N);CB=new Uint8Array(N);GI=new Uint8Array(N);P=[];
+  var dpr=Math.min(window.devicePixelRatio||1,2), bb=box.getBoundingClientRect();
+  W=bb.width;H=bb.height;if(!W)return;
+  COLS=Math.max(60,Math.min(130,Math.round(W/CELL)));
+  ROWS=Math.round(COLS*R/1.5);
   cw=W/COLS;chh=H/ROWS;
-  cv.style.width=W+"px";cv.style.height=H+"px";cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  var N=COLS*ROWS;CR=new Uint8Array(N);CG=new Uint8Array(N);CB=new Uint8Array(N);GI=new Uint8Array(N);SR=new Float32Array(N);SG=new Float32Array(N);SB=new Float32Array(N);P=[];
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.font="700 "+(cw/0.6).toFixed(2)+"px ui-monospace,Menlo,Consolas,monospace";
   ctx.textAlign="center";ctx.textBaseline="middle";
+  if(still)draw(0);
 }
-window.addEventListener("resize",fit);
-if("ResizeObserver" in window){new ResizeObserver(fit).observe(cv.parentElement)}
 
 function lerp(a,b,k){return a+(b-a)*k}
 function cl(x,a,b){a=a===undefined?0:a;b=b===undefined?1:b;return x<a?a:x>b?b:x}
@@ -357,117 +250,120 @@ function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(
   return lerp(lerp(h(xi,yi),h(xi+1,yi),u),lerp(h(xi,yi+1),h(xi+1,yi+1),u),v)}
 function fbm(x,y){return 0.55*vn(x,y)+0.3*vn(x*2,y*2)+0.15*vn(x*4,y*4)}
 
-// how full the tree is, 0..1. full through summer, thinning all through autumn
-function leafage(t){
-  if(t<8)return 1-0.7*Math.pow(t/8,1.2);
-  if(t<12)return 0.3*(1-(t-8)/4);
-  if(t<16)return 0;
-  if(t<24)return ss(0,1,(t-16)/8);
+// c = seconds into the 30s loop. 0-10 autumn, 10-20 winter, 20-30 summer.
+// each season fades in over its first 2.5s
+function weights(c){
+  var s=Math.floor(c/10)%3, k=ss(0,2.5,c-s*10), w=[0,0,0];
+  w[s]=k;w[(s+2)%3]=1-k;return w;
+}
+// how full the tree is: thins out in autumn, stays snow-heavy in winter, grows back for summer
+function leafage(c){
+  if(c<10)return lerp(1,0.6,ss(0,10,c));
+  if(c<20)return lerp(0.6,0.66,(c-10)/10);
+  if(c<25)return lerp(0.66,1,ss(20,25,c));
   return 1;
 }
-function snow(t){if(t<8)return 0;if(t<11)return ss(0,1,(t-8)/3);if(t<16)return 1;if(t<19)return 1-ss(0,1,(t-16)/3);return 0}
-function orange(t){return t<16?1:0}
-function season(t){return t<8?"autumn":t<16?"winter":t<24?"spring":"summer"}
-document.getElementById("src").textContent=leafage.toString().replace(/\n {2}/g,"\n  ");
+function snowOnGround(c){return ss(10,14,c)*(1-ss(20,23.5,c))}
 
 var OR=[[105,28,10],[222,88,16],[255,168,40],[255,216,96]];
+var SN=[[96,116,148],[170,188,212],[226,236,247],[255,255,255]];
 var GR=[[16,62,24],[52,120,34],[116,176,50],[196,222,92]];
+var AUT=[[240,110,20],[255,170,40],[210,60,20],[255,205,70]];
+var SUM=[[96,176,52],[150,206,72],[62,142,40],[188,224,96]];
 var r=0,g=0,b=0;
 function ramp(p,n){n=cl(n)*3;var i=Math.min(2,n|0),k=n-i,a=p[i],c=p[i+1];r=a[0]+(c[0]-a[0])*k;g=a[1]+(c[1]-a[1])*k;b=a[2]+(c[2]-a[2])*k}
+function leafRGB(n,w){
+  ramp(OR,n);var r0=r,g0=g,b0=b;ramp(SN,n);var r1=r,g1=g,b1=b;ramp(GR,n);
+  r=r0*w[0]+r1*w[1]+r*w[2];g=g0*w[0]+g1*w[1]+g*w[2];b=b0*w[0]+b1*w[1]+b*w[2];
+}
 function sd(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,k=cl(((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy)),qx=ax+k*dx-px,qy=ay+k*dy-py;return Math.sqrt(qx*qx+qy*qy)}
 
 function canopy(i,j,u,v,t,L){
-  var th=h(i*1.31+0.7,j*1.77+3.1);
-  // A broad, uneven crown with a visible open edge above the lake.
-  var sway=Math.sin(t*0.35+u*8)*0.012;
-  var dx=Math.abs(u-0.43)/0.49;
-  var top=0.035+dx*dx*0.17+0.025*(vn(u*9+2,3)-0.5)+sway;
-  var bottom=0.39+0.12*(1-dx)+0.045*(vn(u*13,5)-0.5);
-  if(dx>1.02||v<top||v>bottom)return false;
-  var ux=u+Math.sin(t*1.3+v*7)*0.006*(0.3+v*2);
-  var si=Math.floor(ux*46),sf=ux*46-si;
+  var dx=Math.abs(u-0.43)/0.55;
+  if(dx>1.02)return false;
+  // solid mass of leaves across the top, same in every season
+  var base=0.14+0.09*(1-dx)+0.05*(vn(u*10+2,3)-0.5)+Math.sin(t*0.35+u*8)*0.01;
+  if(v<base)return h(i*1.7,j*2.3)<0.94+0.06*L;
+  // strands hanging off the mass, these thin out with L
+  var ux=u+Math.sin(t*1.3+v*7)*0.006*(0.3+v*2),si=Math.floor(ux*46),sf=ux*46-si;
   if(sf<0.12||sf>0.88)return false;
-  var sh=h(si,7.3),len=0.05+sh*sh*0.44;
+  var sh=h(si,7.3),len=(0.04+sh*sh*0.34)*(0.4+0.6*L);
   if(h(si,2.1)<0.4)len*=0.3;
-  var fringe=top+len*(0.3+0.7*L);
-  return v<Math.min(bottom,fringe)&&th<cl(L);
+  return v<base+len&&h(i*1.31+0.7,j*1.77+3.1)<0.35+0.65*L;
 }
 
 var GLY=" .:-=+*#%@|&$";
-var N,CR,CG,CB,GI;
-var P=[],acc=0,t=0,lastTs=0,lastDraw=0,sparkles=0,frames=0,fpsT=0,hudT=0;
-var LEAFCOL=[[240,110,20],[255,170,40],[210,60,20],[255,205,70]];
 
-function spawn(tt,dt){
-  var rate=0,leafy=false;
-  if(tt<8){rate=13;leafy=true}else if(tt<12){rate=6;leafy=true}else if(tt<16){rate=55*snow(tt)}
-  acc+=rate*dt;
-  while(acc>=1){
-    acc-=1;if(P.length>420)break;
-    if(leafy){
-      var L=leafage(tt);
-      for(var a=0;a<12;a++){
-        var i=Math.floor(Math.random()*COLS),j=Math.floor(Math.random()*ROWS*0.36);
-        if(canopy(i,j,(i+.5)/COLS,(j+.5)/ROWS,tt,L)){
-          P.push({x:i,y:j,vy:4+Math.random()*5,ph:Math.random()*6.28,w:1.5+Math.random()*2.5,leaf:true,c:LEAFCOL[(Math.random()*4)|0],gi:11+((Math.random()*2)|0),fl:false,life:3.5});break;
-        }
+function spawn(c,L,dt){
+  var leafRate=(c<12?14*ss(0.5,3,c)*(1-0.55*ss(6,10,c))*(1-ss(10,11.5,c)):0)+(c>=22?1.8:0);
+  var snowRate=(c>=10&&c<22)?55*ss(10,12,c)*(1-ss(19,22,c)):0;
+  accL+=leafRate*dt;accS+=snowRate*dt;
+  var pal=c<12?AUT:SUM;
+  while(accL>=1){
+    accL-=1;if(P.length>420)break;
+    for(var a=0;a<12;a++){
+      var i=Math.floor(Math.random()*COLS),j=Math.floor(Math.random()*ROWS*0.36);
+      if(canopy(i,j,(i+.5)/COLS,(j+.5)/ROWS,t,L)){
+        P.push({x:i,y:j,vy:2.4+Math.random()*2.6,ph:Math.random()*6.28,w:0.7+Math.random()*1.2,leaf:true,c:pal[(Math.random()*4)|0],gi:11+((Math.random()*2)|0),fl:false,life:16,ty:ROWS*(0.64+Math.random()*0.12),ly:0});break;
       }
-    }else{
-      P.push({x:Math.random()*COLS,y:0,vy:3+Math.random()*3.5,ph:Math.random()*6.28,w:1+Math.random()*2,leaf:false,c:[238,244,252],gi:Math.random()<0.5?6:1,fl:false,life:9});
     }
+  }
+  while(accS>=1){
+    accS-=1;if(P.length>420)break;
+    P.push({x:Math.random()*COLS,y:0,vy:1.8+Math.random()*2.2,ph:Math.random()*6.28,w:0.6+Math.random()*1.2,leaf:false,c:[238,244,252],gi:Math.random()<0.5?6:1,fl:false,life:9});
   }
 }
 
-function frame(ts){
-  requestAnimationFrame(frame);
-  if(ts-lastDraw<32)return;
-  var dt=Math.min((ts-(lastTs||ts))/1000,0.1);lastTs=ts;lastDraw=ts;
+var hudT=0;
+function draw(dt){
+  if(!W)return;
   t+=dt;
-  var tt=t%CYCLE,L=leafage(tt),S=snow(tt),O=orange(tt);
+  var c=t%CYCLE,w=weights(c),L=leafage(c),Sg=snowOnGround(c);
   var th=0.1*Math.sin(t*0.9)*(0.6+0.4*Math.sin(t*0.13))+0.035*Math.sin(t*2.3);
   var ax=0.52,bx=0.655,pyv=0.12,len=0.74;
   var sax=ax+len*Math.sin(th),say=pyv+len*Math.cos(th),sbx=bx+len*Math.sin(th),sby=pyv+len*Math.cos(th);
   var ddx=sbx-sax,ddy=sby-say,dl=Math.sqrt(ddx*ddx+ddy*ddy);ddx/=dl;ddy/=dl;
-  sparkles=0;
+  // sky and reflection colours slide between seasons
+  var br=w[0]*104+w[1]*128+w[2]*84,bg=w[0]*114+w[1]*142+w[2]*128,bb=w[0]*86+w[1]*160+w[2]*138;
+  var rr=w[0]*230+w[1]*225+w[2]*90,rg=w[0]*110+w[1]*235+w[2]*170,rb=w[0]*30+w[1]*248+w[2]*60;
+  var sparkles=0,sm=dt>0?1-Math.exp(-dt*26):1;
 
   for(var j=0;j<ROWS;j++){
     var v=(j+.5)/ROWS,py=v*R;
     for(var i=0;i<COLS;i++){
       var u=(i+.5)/COLS,k=j*COLS+i,gi=-1;
-      // haze behind everything
       var m=fbm(u*3+t*0.03,v*3.2),gx=u-0.5,gy=v-0.42,glow=Math.exp(-(gx*gx*7+gy*gy*12));
-      r=104+62*m+45*glow;g=114+58*m+45*glow;b=86+44*m+28*glow;
-      r=lerp(r,150,S*0.45);g=lerp(g,168,S*0.45);b=lerp(b,190,S*0.45);
+      r=br+62*m+45*glow;g=bg+58*m+45*glow;b=bb+44*m+28*glow;
       // dark bush behind the swing
       var bx2=(u-0.5)/0.2,by2=(v-0.4)/0.13,bd=bx2*bx2+by2*by2+0.35*(vn(u*14,v*14+t*0.2)-0.5);
-      if(bd<1){var q=0.55*ss(1,0.3,bd)*(1-S*0.6);r=lerp(r,34,q);g=lerp(g,64,q);b=lerp(b,38,q)}
-      // lake
+      if(bd<1){var q=0.55*ss(1,0.3,bd)*(1-Sg*0.6);r=lerp(r,34,q);g=lerp(g,64,q);b=lerp(b,38,q)}
+      // lake, then the ground below it
       var lt=0.62+0.012*Math.sin(u*9+0.5),lb=0.785+0.01*Math.sin(u*7+1);
       if(v>=lt&&v<lb){
-        var d=(v-lt)/(lb-lt),rip=Math.sin(py*190+fbm(u*8,t*0.4)*9-t*2.4),lm=0.8+0.22*rip*(1-S*0.8);
+        var d=(v-lt)/(lb-lt),rip=Math.sin(py*190+fbm(u*8,t*0.4)*9-t*2.4),lm=0.8+0.22*rip*(1-Sg*0.8);
         r=lerp(30,10,d)*lm;g=lerp(125,66,d)*lm;b=lerp(176,108,d)*lm;
-        var rf=0.28*(1-d)*L*O*ss(0.1,0.5,fbm(u*5,t*0.1));
-        r=lerp(r,230,rf);g=lerp(g,110,rf);b=lerp(b,30,rf);
-        r=lerp(r,200,S*0.8);g=lerp(g,222,S*0.8);b=lerp(b,236,S*0.8);
-        if(S<0.9&&h(i+Math.floor(t*5)*0.37,j*1.9)>0.986){r=g=b=255;sparkles++;gi=9}
+        var rf=0.28*(1-d)*L*ss(0.1,0.5,fbm(u*5,t*0.1));
+        r=lerp(r,rr,rf);g=lerp(g,rg,rf);b=lerp(b,rb,rf);
+        r=lerp(r,200,Sg*0.8);g=lerp(g,222,Sg*0.8);b=lerp(b,236,Sg*0.8);
+        if(Sg<0.9&&h(i+Math.floor(t*5)*0.37,j*1.9)>0.986){r=g=b=255;sparkles++;gi=9}
       }else if(v>=lb){
         var gs=Math.sin(t*1.6+u*12+v*3)*0.012*(v-0.78)*8,gn=fbm((u+gs)*20,v*34),gp=fbm(u*5+2,v*6),q2=cl(gn*1.3-0.15);
-        r=lerp(88,168,q2);g=lerp(112,160,q2);b=lerp(26,40,q2);
-        var yel=ss(0.52,0.72,gp)*0.7;r=lerp(r,228,yel);g=lerp(g,204,yel);b=lerp(b,52,yel);
+        var yel=ss(0.52,0.72,gp)*0.7;
+        var ar=lerp(lerp(88,168,q2),228,yel),ag=lerp(lerp(112,160,q2),204,yel),ab=lerp(lerp(26,40,q2),52,yel);
+        r=lerp(ar,lerp(30,96,q2),w[2]);g=lerp(ag,lerp(100,176,q2),w[2]);b=lerp(ab,lerp(22,44,q2),w[2]);
         var dk=1-0.55*ss(0.88,1,v);r*=dk;g*=dk;b*=dk;
-        var sn=S*(0.65+0.35*h(i,j));r=lerp(r,236,sn);g=lerp(g,241,sn);b=lerp(b,248,sn);
+        var sn=Sg*(0.65+0.35*h(i,j));r=lerp(r,236,sn);g=lerp(g,241,sn);b=lerp(b,248,sn);
       }
       // trunk on the right edge
       var tx=0.9-0.035*Math.sin(v*4+0.5)-0.03*vn(v*7,2.2);
       if(u>tx){var n2=fbm(u*30,v*12);r=lerp(24,70,n2);g=lerp(16,48,n2);b=lerp(12,34,n2);
-        var sn2=S*0.45*ss(0.5,0.75,vn(u*20,v*20));r=lerp(r,235,sn2);g=lerp(g,238,sn2);b=lerp(b,245,sn2)}
-      // canopy
-      if(canopy(i,j,u,v,tt,L)){
+        var sn2=Math.max(Sg,w[1])*0.45*ss(0.5,0.75,vn(u*20,v*20));r=lerp(r,235,sn2);g=lerp(g,238,sn2);b=lerp(b,245,sn2)}
+      // leaves
+      if(canopy(i,j,u,v,t,L)){
         var n=fbm(u*9+0.4*Math.sin(t*0.6+v*3),v*9+t*0.12);
-        n+=0.14*Math.sin(t*3+i*0.7+j*1.3)*h(i,j);
-        if(h(i,j+Math.floor(t*7))>0.975)n=1.05;
-        ramp(OR,n);var orr=r,og=g,ob=b;ramp(GR,n);
-        r=lerp(r,orr,O);g=lerp(g,og,O);b=lerp(b,ob,O);
+        n+=0.08*Math.sin(t*1.2+i*0.5+j*0.9);
+        if(h(i,j+Math.floor(t*1.5))>0.985)n=1.05;
+        leafRGB(n,w);
       }
       // swing
       if(py>0.16){
@@ -475,24 +371,30 @@ function frame(ts){
         else if(sd(u,py,sax-ddx*0.045,say-ddy*0.045,sbx+ddx*0.045,sby+ddy*0.045)<0.016){r=196;g=150;b=70;gi=4}
       }
       r*=1.1;g*=1.1;b*=1.1;
-      if(gi<0){var lum=(0.3*r+0.59*g+0.11*b)/255;gi=Math.min(9,Math.floor(Math.pow(cl(lum*1.15),0.85)*10))}
+      if(gi<0){
+        // ease toward the new colour so glyphs don't flip back and forth between frames
+        SR[k]+=(r-SR[k])*sm;SG[k]+=(g-SG[k])*sm;SB[k]+=(b-SB[k])*sm;
+        r=SR[k];g=SG[k];b=SB[k];
+        var lum=(0.3*r+0.59*g+0.11*b)/255;gi=Math.min(9,Math.floor(Math.pow(cl(lum*1.15),0.85)*10));
+      }
       CR[k]=r>255?255:r;CG[k]=g>255?255:g;CB[k]=b>255?255:b;GI[k]=gi;
     }
   }
 
-  spawn(tt,dt);
+  // falling leaves and snow
+  if(dt>0)spawn(c,L,dt);
   var lakeRow=0.63*ROWS,leaves=0;
   for(var p=P.length-1;p>=0;p--){
     var o=P[p];
     o.ph+=dt*o.w;
-    o.x+=(Math.sin(o.ph)*(o.leaf?4:2)+(o.leaf?1.2:0.6))*dt;
-    o.y+=o.vy*dt;
-    if(o.leaf&&!o.fl&&o.y>lakeRow){o.fl=true;o.vy*=0.05}
+    if(o.fl){o.x+=(2.4+Math.sin(o.ph*0.5))*dt;o.y=o.ly+Math.sin(o.ph*1.3)*0.3}  // floating downstream
+    else{
+      o.x+=(Math.sin(o.ph)*(o.leaf?3.2:1.6)+(o.leaf?1.0:0.5))*dt;o.y+=o.vy*dt;
+      if(o.leaf&&o.y>o.ty){o.fl=true;o.ly=o.y}
+    }
     if(o.fl){o.life-=dt;if(o.life<=0){P.splice(p,1);continue}}
     if(o.y>=ROWS-1||o.x<0||o.x>=COLS){P.splice(p,1);continue}
     if(o.leaf)leaves++;
-    var pi=Math.round(o.x),pj=Math.round(o.y);
-    if(pi>=0&&pi<COLS&&pj>=0&&pj<ROWS){var kk=pj*COLS+pi;CR[kk]=o.c[0];CG[kk]=o.c[1];CB[kk]=o.c[2];GI[kk]=o.gi}
   }
 
   ctx.fillStyle="#0b0806";ctx.fillRect(0,0,W,H);
@@ -501,20 +403,31 @@ function frame(ts){
     ctx.fillStyle="rgb("+CR[q3]+","+CG[q3]+","+CB[q3]+")";
     ctx.fillText(GLY[gg],(x+.5)*cw,(y+.5)*chh);
   }}
+  // leaves and flakes are drawn off the grid so they glide instead of hopping cell to cell
+  for(var q4=0;q4<P.length;q4++){var o2=P[q4];ctx.globalAlpha=o2.fl?cl(o2.life/3):1;ctx.fillStyle="rgb("+o2.c[0]+","+o2.c[1]+","+o2.c[2]+")";ctx.fillText(GLY[o2.gi],(o2.x+.5)*cw,(o2.y+.5)*chh)}
+  ctx.globalAlpha=1;
 
-  frames++;
-  if(ts-fpsT>1000){document.getElementById("fp").textContent=Math.min(30,frames);frames=0;fpsT=ts}
-  if(ts-hudT>120){
-    hudT=ts;
-    document.getElementById("tt").textContent="t "+(t%100).toFixed(2).padStart(5,"0")+"s";
-    document.getElementById("se").innerHTML="<b>"+season(tt)+"</b>";
+  var s=w[0]>=w[1]&&w[0]>=w[2]?0:w[1]>=w[2]?1:2,name=["autumn","winter","summer"][s];
+  if(name!==lastSeason){lastSeason=name;document.documentElement.dataset.season=name;document.getElementById("se").textContent=name}
+  hudT+=dt;
+  if(hudT>0.12||dt===0){hudT=0;
     document.getElementById("sp").textContent=sparkles;
     document.getElementById("lv").textContent=leaves;
     document.getElementById("sw").textContent=(th*180/Math.PI).toFixed(1);
   }
 }
+
+// only animate while the art is on screen
+var vis=true,last=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(!vis||document.hidden||ts-last<22)return;
+  var dt=Math.min((ts-(last||ts))/1000,0.1);last=ts;draw(dt);
+}
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(box);
+if("ResizeObserver" in window)new ResizeObserver(fit).observe(box);else window.addEventListener("resize",fit);
 fit();
-requestAnimationFrame(frame);
+if(!still)requestAnimationFrame(loop);
 })();
   </script>
 
