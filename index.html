@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ishrak Khan, developer. Python, JavaScript and databases.">
+  <meta name="description" content="Ishrak Khan — software developer.">
   <meta name="theme-color" content="#0b0806">
   <title>Ishrak Khan — Developer</title>
   <link rel="icon" type="image/webp" href="favicon.webp">
   <link rel="apple-touch-icon" href="favicon.webp">
   <style>
-    /* the accent colour follows the season in the art, so the page and the scene stay in sync */
     @property --accent { syntax: "<color>"; inherits: true; initial-value: #f0a030; }
 
     :root {
@@ -46,7 +45,7 @@
     }
     .bar a:hover { color: var(--accent); }
 
-    /* top of the page: words on the left, the whole scene on the right */
+   
     .top {
       min-height: calc(100svh - 72px);
       padding: 36px 0 44px;
@@ -74,7 +73,7 @@
     }
     .intro { max-width: 380px; margin: 0; color: var(--dim); font-size: 14px; line-height: 1.7; }
 
-    /* the art box keeps the exact shape the scene was drawn for (1 : 1.14), so nothing gets cropped or stretched */
+    
     .art { margin: 0; width: min(46vw, calc((100svh - 200px) / 1.14)); }
     .frame {
       position: relative;
@@ -145,7 +144,23 @@
       text-transform: uppercase;
     }
 
+
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: var(--dim); }
+    .nav-links a:hover { color: var(--accent); }
+    .hud { justify-content: space-between; }
+    .hud span:last-child { text-transform: none; letter-spacing: 0; }
+    .work { grid-template-columns: 90px 1fr; }
+    .work-label { color: var(--dim); }
+    .contact-inner { align-items: end; }
+    .contact-inner > div { max-width: 100%; }
+    .contact .eyebrow { margin-bottom: 22px; }
     @media (max-width: 860px) {
+      .nav-links { gap: 18px; }
+      .work { grid-template-columns: 42px 1fr; }
+      .contact-inner { align-items: flex-start; }
+    }
+\n    @media (max-width: 860px) {
       .shell { width: calc(100% - 34px); }
       .bar { height: 64px; }
       .top { grid-template-columns: 1fr; min-height: 0; gap: 34px; padding-top: 22px; }
@@ -165,42 +180,37 @@
 <body>
   <header class="bar shell">
     <a href="#top">Ishrak Khan</a>
-    <a href="#contact">Say hi</a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#work">About</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main>
     <section class="top shell" id="top">
       <div class="words">
-        <h1>I write<br><span>software.</span></h1>
-        <p class="intro">Hi, I’m Ishrak. I mostly work with Python, JavaScript and databases, and I like building things that keep working after I close the laptop.</p>
+        <h1>I build<br><span>software.</span></h1>
+        <p class="intro">I’m Ishrak, a developer interested in the things that make software work: useful interfaces, backend logic and the data behind them.</p>
       </div>
 
       <figure class="art">
         <div class="frame"><canvas id="c" role="img" aria-label="A lakeside swing drawn in text characters, going through autumn, winter and summer"></canvas></div>
-        <figcaption class="hud">
-          <span id="se">autumn</span>
-          <span>sparkles <b id="sp">0</b></span>
-          <span>leaves <b id="lv">0</b></span>
-          <span>swing <b id="sw">0</b>°</span>
-        </figcaption>
+        <figcaption class="hud"><span id="se">autumn</span></figcaption>
       </figure>
     </section>
 
-    <section class="band">
+    <section class="band" id="work">
       <div class="shell">
-        <h2 class="section-title">What I work with</h2>
+        <h2 class="section-title">The work behind the screen.</h2>
         <div class="work-list">
           <article class="work">
-            <div class="work-label">Backend</div>
-            <div><h3>Python</h3><p>The part nobody sees: the rules, the logic, and what happens when someone presses the button.</p></div>
+            <div class="work-label">01</div>
+            <div><h3>Python</h3><p>For backend logic, automation and the parts of an application that do the actual work.</p></div>
           </article>
           <article class="work">
-            <div class="work-label">Web</div>
-            <div><h3>JavaScript</h3><p>Making a page respond when you click, type or scroll, so it feels like it’s paying attention.</p></div>
+            <div class="work-label">02</div>
+            <div><h3>JavaScript</h3><p>For interactive websites and the small details that make an interface feel right.</p></div>
           </article>
           <article class="work">
-            <div class="work-label">Data</div>
-            <div><h3>Databases</h3><p>Where everything ends up. I try to get the structure right before the data piles up.</p></div>
+            <div class="work-label">03</div>
+            <div><h3>Databases</h3><p>For keeping application data organised, consistent and easy to work with.</p></div>
           </article>
         </div>
       </div>
@@ -208,20 +218,20 @@
 
     <section class="band contact" id="contact">
       <div class="contact-inner shell">
-        <h2>Say hi<br>anytime.</h2>
+        <div><h2>Get in<br>touch.</h2></div>
         <a class="email" href="mailto:ishrakkhan380@gmail.com">ishrakkhan380@gmail.com ↗</a>
       </div>
     </section>
   </main>
 
   <footer class="shell">
-    <span>Ishrak Khan</span>
+    <span>Designed and built by Ishrak Khan.</span>
     <span>© <span id="year"></span></span>
   </footer>
 
   <script>
 (function(){
-// scene is drawn for a fixed 1 : 1.14 box (see .frame in the css)
+
 var R=1.14, CELL=5.2, CYCLE=30;
 var cv=document.getElementById("c"), ctx=cv.getContext("2d"), box=cv.parentElement;
 var W=0,H=0,COLS=0,ROWS=0,cw=0,chh=0,CR,CG,CB,GI,SR,SG,SB;
@@ -250,13 +260,12 @@ function vn(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(
   return lerp(lerp(h(xi,yi),h(xi+1,yi),u),lerp(h(xi,yi+1),h(xi+1,yi+1),u),v)}
 function fbm(x,y){return 0.55*vn(x,y)+0.3*vn(x*2,y*2)+0.15*vn(x*4,y*4)}
 
-// c = seconds into the 30s loop. 0-10 autumn, 10-20 winter, 20-30 summer.
-// each season fades in over its first 2.5s
+
 function weights(c){
   var s=Math.floor(c/10)%3, k=ss(0,2.5,c-s*10), w=[0,0,0];
   w[s]=k;w[(s+2)%3]=1-k;return w;
 }
-// how full the tree is: thins out in autumn, stays snow-heavy in winter, grows back for summer
+
 function leafage(c){
   if(c<10)return lerp(1,0.6,ss(0,10,c));
   if(c<20)return lerp(0.6,0.66,(c-10)/10);
@@ -281,10 +290,10 @@ function sd(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,k=cl(((px-ax)*dx+(py-ay)*dy
 function canopy(i,j,u,v,t,L){
   var dx=Math.abs(u-0.43)/0.55;
   if(dx>1.02)return false;
-  // solid mass of leaves across the top, same in every season
+
   var base=0.14+0.09*(1-dx)+0.05*(vn(u*10+2,3)-0.5)+Math.sin(t*0.35+u*8)*0.01;
   if(v<base)return h(i*1.7,j*2.3)<0.94+0.06*L;
-  // strands hanging off the mass, these thin out with L
+ 
   var ux=u+Math.sin(t*1.3+v*7)*0.006*(0.3+v*2),si=Math.floor(ux*46),sf=ux*46-si;
   if(sf<0.12||sf>0.88)return false;
   var sh=h(si,7.3),len=(0.04+sh*sh*0.34)*(0.4+0.6*L);
@@ -323,7 +332,7 @@ function draw(dt){
   var ax=0.52,bx=0.655,pyv=0.12,len=0.74;
   var sax=ax+len*Math.sin(th),say=pyv+len*Math.cos(th),sbx=bx+len*Math.sin(th),sby=pyv+len*Math.cos(th);
   var ddx=sbx-sax,ddy=sby-say,dl=Math.sqrt(ddx*ddx+ddy*ddy);ddx/=dl;ddy/=dl;
-  // sky and reflection colours slide between seasons
+ 
   var br=w[0]*104+w[1]*128+w[2]*84,bg=w[0]*114+w[1]*142+w[2]*128,bb=w[0]*86+w[1]*160+w[2]*138;
   var rr=w[0]*230+w[1]*225+w[2]*90,rg=w[0]*110+w[1]*235+w[2]*170,rb=w[0]*30+w[1]*248+w[2]*60;
   var sparkles=0,sm=dt>0?1-Math.exp(-dt*26):1;
@@ -334,10 +343,10 @@ function draw(dt){
       var u=(i+.5)/COLS,k=j*COLS+i,gi=-1;
       var m=fbm(u*3+t*0.03,v*3.2),gx=u-0.5,gy=v-0.42,glow=Math.exp(-(gx*gx*7+gy*gy*12));
       r=br+62*m+45*glow;g=bg+58*m+45*glow;b=bb+44*m+28*glow;
-      // dark bush behind the swing
+
       var bx2=(u-0.5)/0.2,by2=(v-0.4)/0.13,bd=bx2*bx2+by2*by2+0.35*(vn(u*14,v*14+t*0.2)-0.5);
       if(bd<1){var q=0.55*ss(1,0.3,bd)*(1-Sg*0.6);r=lerp(r,34,q);g=lerp(g,64,q);b=lerp(b,38,q)}
-      // lake, then the ground below it
+     
       var lt=0.62+0.012*Math.sin(u*9+0.5),lb=0.785+0.01*Math.sin(u*7+1);
       if(v>=lt&&v<lb){
         var d=(v-lt)/(lb-lt),rip=Math.sin(py*190+fbm(u*8,t*0.4)*9-t*2.4),lm=0.8+0.22*rip*(1-Sg*0.8);
@@ -354,18 +363,17 @@ function draw(dt){
         var dk=1-0.55*ss(0.88,1,v);r*=dk;g*=dk;b*=dk;
         var sn=Sg*(0.65+0.35*h(i,j));r=lerp(r,236,sn);g=lerp(g,241,sn);b=lerp(b,248,sn);
       }
-      // trunk on the right edge
       var tx=0.9-0.035*Math.sin(v*4+0.5)-0.03*vn(v*7,2.2);
       if(u>tx){var n2=fbm(u*30,v*12);r=lerp(24,70,n2);g=lerp(16,48,n2);b=lerp(12,34,n2);
         var sn2=Math.max(Sg,w[1])*0.45*ss(0.5,0.75,vn(u*20,v*20));r=lerp(r,235,sn2);g=lerp(g,238,sn2);b=lerp(b,245,sn2)}
-      // leaves
+
       if(canopy(i,j,u,v,t,L)){
         var n=fbm(u*9+0.4*Math.sin(t*0.6+v*3),v*9+t*0.12);
         n+=0.08*Math.sin(t*1.2+i*0.5+j*0.9);
         if(h(i,j+Math.floor(t*1.5))>0.985)n=1.05;
         leafRGB(n,w);
       }
-      // swing
+
       if(py>0.16){
         if(sd(u,py,ax,pyv,sax,say)<0.0075||sd(u,py,bx,pyv,sbx,sby)<0.0075){r=236;g=226;b=200;gi=10}
         else if(sd(u,py,sax-ddx*0.045,say-ddy*0.045,sbx+ddx*0.045,sby+ddy*0.045)<0.016){r=196;g=150;b=70;gi=4}
@@ -381,7 +389,7 @@ function draw(dt){
     }
   }
 
-  // falling leaves and snow
+
   if(dt>0)spawn(c,L,dt);
   var lakeRow=0.63*ROWS,leaves=0;
   for(var p=P.length-1;p>=0;p--){
@@ -403,7 +411,7 @@ function draw(dt){
     ctx.fillStyle="rgb("+CR[q3]+","+CG[q3]+","+CB[q3]+")";
     ctx.fillText(GLY[gg],(x+.5)*cw,(y+.5)*chh);
   }}
-  // leaves and flakes are drawn off the grid so they glide instead of hopping cell to cell
+
   for(var q4=0;q4<P.length;q4++){var o2=P[q4];ctx.globalAlpha=o2.fl?cl(o2.life/3):1;ctx.fillStyle="rgb("+o2.c[0]+","+o2.c[1]+","+o2.c[2]+")";ctx.fillText(GLY[o2.gi],(o2.x+.5)*cw,(o2.y+.5)*chh)}
   ctx.globalAlpha=1;
 
@@ -411,13 +419,12 @@ function draw(dt){
   if(name!==lastSeason){lastSeason=name;document.documentElement.dataset.season=name;document.getElementById("se").textContent=name}
   hudT+=dt;
   if(hudT>0.12||dt===0){hudT=0;
-    document.getElementById("sp").textContent=sparkles;
-    document.getElementById("lv").textContent=leaves;
-    document.getElementById("sw").textContent=(th*180/Math.PI).toFixed(1);
+
+
+
   }
 }
 
-// only animate while the art is on screen
 var vis=true,last=0;
 function loop(ts){
   requestAnimationFrame(loop);
