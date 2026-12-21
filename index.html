@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ishrak Khan (Ax!eL)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b19'/%3E%3Cpath d='M18 40 32 10l14 30M24 29h16' fill='none' stroke='%23e3ede8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 52q5.500-7 11 0t11 0t11 0t11 0' fill='none' stroke='%236fb8a9' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A one-page personal portfolio with water drawn in text characters that ripples under the pointer. It has a short introduction, a list of coding skills and contact details with copy buttons, in a calm lake-green style.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+
+<style>
+  /* colours: a lake in daylight, and the same lake at night */
+  :root {
+    --paper: #e8eeea;
+    --ink: #10241f;
+    --soft-ink: #4c625c;
+    --rule: #b9c8c2;
+    --water: #1f5c55;
+    --leaf: #a8431d;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0d1b19;
+      --ink: #e3ede8;
+      --soft-ink: #93aba4;
+      --rule: #27403a;
+      --water: #6fb8a9;
+      --leaf: #e58a5c;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0d1b19;
+    --ink: #e3ede8;
+    --soft-ink: #93aba4;
+    --rule: #27403a;
+    --water: #6fb8a9;
+    --leaf: #e58a5c;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.05rem/1.6 "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  /* text hugs the left, the right side is left to breathe */
+  .column { max-width: 54rem; margin: 0; padding: 0 clamp(1.5rem, 4vw, 4rem); }
+
+  h1 {
+    padding-top: 5rem;
+    font-size: clamp(3.8rem, 15vw, 10rem);
+    font-weight: 800;
+    line-height: .9;
+    letter-spacing: -.04em;
+  }
+
+  .hello {
+    max-width: 32rem;
+    margin: 1.75rem 0 2.5rem;
+    color: var(--soft-ink);
+    font-size: 1.25rem;
+  }
+
+  #lake { display: block; width: 100%; height: 260px; touch-action: pan-y; }
+
+  section { padding-top: 5rem; }
+  h2 { margin-bottom: 1.25rem; font-size: 2rem; font-weight: 600; }
+  .about { max-width: 42rem; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.4; }
+
+  .contact { list-style: none; border-bottom: 1px solid var(--rule); }
+  .contact li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .contact .label { width: 6rem; color: var(--soft-ink); }
+  .contact .value { flex: 1; font-size: 1.3rem; overflow-wrap: anywhere; }
+
+  a { color: inherit; text-decoration-color: var(--water); text-underline-offset: .25em; }
+  a:hover { color: var(--water); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+
+  button {
+    padding: .3rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 2rem;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: .95rem;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--water); }
+
+  @media (max-width: 640px) {
+    .contact .label + .value:last-child { flex-basis: 100%; }
+  }
+
+  .craft div {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem 2rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .craft div:last-child { border-bottom: 1px solid var(--rule); }
+  .craft dt {
+    color: var(--water);
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1;
+    transition: color .25s;
+  }
+  .craft div:hover dt { color: var(--leaf); }
+  .craft dd { max-width: 26rem; color: var(--soft-ink); font-size: 1.15rem; }
+
+  @media (max-width: 640px) {
+    .craft div { grid-template-columns: 1fr; }
+  }
+
+  footer { padding-top: 4rem; padding-bottom: 2rem; color: var(--soft-ink); }
+
+  @media (max-width: 640px) {
+    h1 { padding-top: 3rem; }
+  }
+</style>
+</head>
+
+<body>
+  <header>
+    <div class="column">
+      <h1>Ishrak<br>Khan</h1>
+      <p class="hello">Hi, I’m Ax!eL. I write code in Python, JavaScript and Rust, and work with databases.</p>
+    </div>
+    <canvas id="lake" role="img" aria-label="Water made of text characters. Touch it to make ripples."></canvas>
+  </header>
+
+  <main class="column">
+    <section>
+      <h2>About me</h2>
+      <p class="about">I like simple things that feel good to use. I usually start with one idea, then keep fiddling until it moves the way I pictured it.</p>
+    </section>
+
+    <section>
+      <h2>What I code with</h2>
+      <dl class="craft">
+        <div><dt>Python</dt><dd>My go-to when something boring needs doing twice. I’d rather write a script.</dd></div>
+        <div><dt>JavaScript</dt><dd>This is where pages come alive. The water up there is a bit of it.</dd></div>
+        <div><dt>Rust</dt><dd>For when speed matters. The compiler argues with me, and it’s usually right.</dd></div>
+        <div><dt>Databases</dt><dd>Where everything gets remembered. I like my data tidy and easy to find.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Say hello</h2>
+      <ul class="contact">
+        <li>
+          <span class="label">Email</span>
+          <a class="value" href="mailto:4xiel95@gmail.com">4xiel95@gmail.com</a>
+          <button data-copy="4xiel95@gmail.com">Copy</button>
+        </li>
+        <li>
+          <span class="label">Phone</span>
+          <a class="value" href="tel:+8801613684254">01613684254</a>
+          <button data-copy="01613684254">Copy</button>
+        </li>
+        <li>
+          <span class="label">Discord</span>
+          <span class="value">xief1e</span>
+          <button data-copy="xief1e">Copy</button>
+        </li>
+      </ul>
+    </section>
+
+    <footer>Ax!eL</footer>
+  </main>
+
+<script>
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = 'Copied';
+      } catch (error) {
+        button.textContent = 'Couldn’t copy';
+      }
+      setTimeout(() => button.textContent = 'Copy', 1800);
+    });
+  });
+
+  // the lake
+  const lake = document.getElementById('lake');
+  const pen = lake.getContext('2d');
+  const prefersStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const CELL_W = 9;
+  const CELL_H = 16;
+  const RIPPLE_LIFE = 90; // in frames
+
+  let width, height;
+  let ripples = [];
+  let frame = 0;
+  let lastTick = 0;
+  let onScreen = true;
+
+  function resize() {
+    const sharpness = window.devicePixelRatio || 1;
+    width = lake.clientWidth;
+    height = lake.clientHeight;
+    lake.width = width * sharpness;
+    lake.height = height * sharpness;
+    pen.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+    paint();
+  }
+
+  // how much the ripples push the water at one spot
+  function rippleAt(x, y) {
+    let push = 0;
+    for (const ripple of ripples) {
+      const age = frame - ripple.born;
+      // y is stretched so the rings look flat, like on real water
+      const fromRing = Math.hypot(x - ripple.x, (y - ripple.y) * 2.2) - age * 3.5;
+      if (Math.abs(fromRing) < 22) {
+        push += (1 - age / RIPPLE_LIFE) * Math.cos(fromRing / 7);
+      }
+    }
+    return push;
+  }
+
+  function paint() {
+    const theme = getComputedStyle(document.documentElement);
+    const water = theme.getPropertyValue('--water');
+    const leaf = theme.getPropertyValue('--leaf');
+
+    ripples = ripples.filter(ripple => frame - ripple.born < RIPPLE_LIFE);
+    pen.clearRect(0, 0, width, height);
+    pen.font = '13px ui-monospace, Menlo, monospace';
+
+    for (let row = 0; row * CELL_H < height; row++) {
+      for (let col = 0; col * CELL_W < width; col++) {
+        const x = col * CELL_W;
+        const y = row * CELL_H;
+
+        // two slow waves moving against each other
+        const swell = Math.sin(col * 0.19 + frame * 0.035 + row * 0.9)
+                    + Math.sin(col * 0.07 - frame * 0.022 + row * 2.3);
+        const push = rippleAt(x, y);
+        const level = swell + push * 2.5;
+
+        if (level < 0.35) continue; // calm patch, leave it blank
+
+        pen.globalAlpha = Math.min(1, 0.25 + (y / height) * 0.75);
+        pen.fillStyle = Math.abs(push) > 0.4 ? leaf : water;
+        pen.fillText(level > 2 ? '≈' : level > 1.2 ? '~' : level > 0.75 ? '-' : '.', x, y + 12);
+      }
+    }
+    pen.globalAlpha = 1;
+  }
+
+  function animate(now) {
+    if (onScreen && now - lastTick > 33) {
+      lastTick = now;
+      frame++;
+      paint();
+    }
+    requestAnimationFrame(animate);
+  }
+
+  function addRipple(event) {
+    const box = lake.getBoundingClientRect();
+    const previous = ripples[ripples.length - 1];
+    // don't flood the lake while the mouse is moving
+    if (event.type === 'pointermove' && previous && frame - previous.born < 8) return;
+    ripples.push({ x: event.clientX - box.left, y: event.clientY - box.top, born: frame });
+    if (ripples.length > 8) ripples.shift();
+  }
+
+  lake.addEventListener('pointermove', addRipple);
+  lake.addEventListener('pointerdown', addRipple);
+  window.addEventListener('resize', resize);
+  new IntersectionObserver(([entry]) => onScreen = entry.isIntersecting).observe(lake);
+
+  resize();
+  if (!prefersStill) requestAnimationFrame(animate);
+</script>
+</body>
+</html>
