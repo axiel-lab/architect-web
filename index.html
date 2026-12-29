@@ -5,300 +5,894 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ishrak Khan (Ax!eL)</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b19'/%3E%3Cpath d='M18 40 32 10l14 30M24 29h16' fill='none' stroke='%23e3ede8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 52q5.500-7 11 0t11 0t11 0t11 0' fill='none' stroke='%236fb8a9' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="claude:search" content="A one-page personal portfolio with water drawn in text characters that ripples under the pointer. It has a short introduction, a list of coding skills and contact details with copy buttons, in a calm lake-green style.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-  /* colours: a lake in daylight, and the same lake at night */
-  :root {
-    --paper: #e8eeea;
-    --ink: #10241f;
-    --soft-ink: #4c625c;
-    --rule: #b9c8c2;
-    --water: #1f5c55;
-    --leaf: #a8431d;
-    color-scheme: light;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
+:root {
+  --paper: #101411;
+  --ink: #E5E5DC;
+  --soft-ink: #879482;
+  --rule: #27302a;
+  --water: #879482;
+  --leaf: #D8A46B;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #0d1b19;
-      --ink: #e3ede8;
-      --soft-ink: #93aba4;
-      --rule: #27403a;
-      --water: #6fb8a9;
-      --leaf: #e58a5c;
-      color-scheme: dark;
-    }
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 
-  :root[data-theme="dark"] {
-    --paper: #0d1b19;
-    --ink: #e3ede8;
-    --soft-ink: #93aba4;
-    --rule: #27403a;
-    --water: #6fb8a9;
-    --leaf: #e58a5c;
-    color-scheme: dark;
-  }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.05rem/1.6 "Inter", system-ui, sans-serif;
+}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+#pond, #leaves {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
 
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font: 1.05rem/1.6 "Bricolage Grotesque", system-ui, sans-serif;
-  }
+.column {
+  max-width: 54rem;
+  margin: 0;
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+}
 
-  /* text hugs the left, the right side is left to breathe */
-  .column { max-width: 54rem; margin: 0; padding: 0 clamp(1.5rem, 4vw, 4rem); }
+h1 {
+  padding-top: 5rem;
+  font-size: clamp(3.8rem, 15vw, 10rem);
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.04em;
+}
 
-  h1 {
-    padding-top: 5rem;
-    font-size: clamp(3.8rem, 15vw, 10rem);
-    font-weight: 800;
-    line-height: .9;
-    letter-spacing: -.04em;
-  }
+.hello {
+  max-width: 32rem;
+  margin: 1.75rem 0 2.5rem;
+  color: var(--soft-ink);
+  font-size: 1.25rem;
+}
 
-  .hello {
-    max-width: 32rem;
-    margin: 1.75rem 0 2.5rem;
-    color: var(--soft-ink);
-    font-size: 1.25rem;
-  }
+#lake {
+  display: block;
+  width: 100%;
+  height: 260px;
+  touch-action: pan-y;
+}
 
-  #lake { display: block; width: 100%; height: 260px; touch-action: pan-y; }
+section { padding-top: 5rem; }
 
-  section { padding-top: 5rem; }
-  h2 { margin-bottom: 1.25rem; font-size: 2rem; font-weight: 600; }
-  .about { max-width: 42rem; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.4; }
+h2 {
+  margin-bottom: 1.25rem;
+  font-size: 2rem;
+  font-weight: 600;
+}
 
-  .contact { list-style: none; border-bottom: 1px solid var(--rule); }
-  .contact li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem 1rem;
-    padding: 1.1rem 0;
-    border-top: 1px solid var(--rule);
-  }
-  .contact .label { width: 6rem; color: var(--soft-ink); }
-  .contact .value { flex: 1; font-size: 1.3rem; overflow-wrap: anywhere; }
+.about {
+  max-width: 42rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.4;
+}
 
-  a { color: inherit; text-decoration-color: var(--water); text-underline-offset: .25em; }
-  a:hover { color: var(--water); }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.contact { list-style: none; }
 
-  button {
-    padding: .3rem 1rem;
-    border: 1px solid var(--rule);
-    border-radius: 2rem;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    font-size: .95rem;
-    cursor: pointer;
-  }
-  button:hover { border-color: var(--water); }
+.contact li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: 1.1rem 0;
+}
 
-  @media (max-width: 640px) {
-    .contact .label + .value:last-child { flex-basis: 100%; }
-  }
+.contact .label {
+  width: 6rem;
+  color: var(--soft-ink);
+}
 
-  .craft div {
-    display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);
-    align-items: center;
-    gap: .5rem 2rem;
-    padding: 1.6rem 0;
-    border-top: 1px solid var(--rule);
-  }
-  .craft div:last-child { border-bottom: 1px solid var(--rule); }
-  .craft dt {
-    color: var(--water);
-    font-size: clamp(2.2rem, 7vw, 4rem);
-    font-weight: 800;
-    letter-spacing: -.03em;
-    line-height: 1;
-    transition: color .25s;
-  }
-  .craft div:hover dt { color: var(--leaf); }
-  .craft dd { max-width: 26rem; color: var(--soft-ink); font-size: 1.15rem; }
+.contact .value {
+  flex: 1;
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
 
-  @media (max-width: 640px) {
-    .craft div { grid-template-columns: 1fr; }
-  }
+a {
+  color: inherit;
+  text-decoration-color: var(--water);
+  text-underline-offset: .25em;
+}
 
-  footer { padding-top: 4rem; padding-bottom: 2rem; color: var(--soft-ink); }
+a:hover { color: var(--water); }
 
-  @media (max-width: 640px) {
-    h1 { padding-top: 3rem; }
-  }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+button {
+  padding: .3rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--water); }
+
+@media (max-width: 640px) {
+  .contact .label + .value:last-child { flex-basis: 100%; }
+}
+
+.craft div {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem 2rem;
+  padding: 1.6rem 0;
+}
+
+.craft dt {
+  color: var(--water);
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1;
+  transition: color .25s;
+}
+
+.craft div:hover dt { color: var(--leaf); }
+
+.craft dd {
+  max-width: 26rem;
+  color: var(--soft-ink);
+  font-size: 1.15rem;
+}
+
+@media (max-width: 640px) {
+  .craft div { grid-template-columns: 1fr; }
+}
+
+header { position: relative; }
+
+.tree {
+  position: absolute;
+  top: 5rem;
+  right: clamp(1.5rem, 6vw, 7rem);
+  font: 500 clamp(9px, 1.1vw, 15px)/1.15 "JetBrains Mono", ui-monospace, monospace;
+  color: var(--soft-ink);
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tree b { font-weight: 500; color: var(--leaf); }
+
+@media (max-width: 760px) {
+  .tree { display: none; }
+}
+
+.contact .label, button, footer {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.contact .label { font-size: .85rem; }
+
+.caret {
+  display: inline-block;
+  width: .5em;
+  height: 1.05em;
+  margin-left: 3px;
+  background: var(--leaf);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+footer {
+  padding-top: 4rem;
+  padding-bottom: 2rem;
+  color: var(--soft-ink);
+}
+
+@media (max-width: 640px) {
+  h1 { padding-top: 3rem; }
+  #lake { height: 190px; }
+}
 </style>
 </head>
 
 <body>
-  <header>
-    <div class="column">
-      <h1>Ishrak<br>Khan</h1>
-      <p class="hello">Hi, I’m Ax!eL. I write code in Python, JavaScript and Rust, and work with databases.</p>
+
+<canvas id="leaves" aria-hidden="true"></canvas>
+<canvas id="pond" aria-hidden="true"></canvas>
+
+<div id="page">
+
+<header>
+  <div class="column">
+    <h1>Ishrak<br>Khan</h1>
+
+    <p class="hello">
+      Hi, I’m Ax!eL, a full stack developer. I write code in Python, JavaScript and Rust, and work with databases.
+    </p>
+  </div>
+
+  <pre class="tree" aria-hidden="true"><b>      ,  ;  *   ,
+   *  ,;@@@;*  ;
+  ,;@@@@@@@@@@@*
+ ;@@@*@@@@;@@@@@@,
+,@@@@@@;@@@@@*@@@@;
+ *@@;@@@@@@@@@@@;*
+  ;@@@@*@@@;@@@@,
+    ,*;@@@@@;*,
+
+        |  |
+        |  |
+       /|  |\
+        |  |
+  ~ ~ ~ |~~| ~ ~ ~</b></pre>
+
+  <canvas id="lake" role="img" aria-label="Water made of text characters. Touch it to make ripples."></canvas>
+</header>
+
+<main class="column">
+
+<section>
+  <h2>About me</h2>
+  <p class="about">
+    I’m a full stack developer. I build the front end and the back end, and I work with databases.
+  </p>
+</section>
+
+<section>
+  <h2>What I use</h2>
+
+  <dl class="craft">
+    <div>
+      <dt>Python</dt>
+      <dd>Scripts, tools and back end.</dd>
     </div>
-    <canvas id="lake" role="img" aria-label="Water made of text characters. Touch it to make ripples."></canvas>
-  </header>
 
-  <main class="column">
-    <section>
-      <h2>About me</h2>
-      <p class="about">I like simple things that feel good to use. I usually start with one idea, then keep fiddling until it moves the way I pictured it.</p>
-    </section>
+    <div>
+      <dt>JavaScript</dt>
+      <dd>Websites and front end.</dd>
+    </div>
 
-    <section>
-      <h2>What I code with</h2>
-      <dl class="craft">
-        <div><dt>Python</dt><dd>My go-to when something boring needs doing twice. I’d rather write a script.</dd></div>
-        <div><dt>JavaScript</dt><dd>This is where pages come alive. The water up there is a bit of it.</dd></div>
-        <div><dt>Rust</dt><dd>For when speed matters. The compiler argues with me, and it’s usually right.</dd></div>
-        <div><dt>Databases</dt><dd>Where everything gets remembered. I like my data tidy and easy to find.</dd></div>
-      </dl>
-    </section>
+    <div>
+      <dt>Rust</dt>
+      <dd>Fast programs.</dd>
+    </div>
 
-    <section>
-      <h2>Say hello</h2>
-      <ul class="contact">
-        <li>
-          <span class="label">Email</span>
-          <a class="value" href="mailto:4xiel95@gmail.com">4xiel95@gmail.com</a>
-          <button data-copy="4xiel95@gmail.com">Copy</button>
-        </li>
-        <li>
-          <span class="label">Phone</span>
-          <a class="value" href="tel:+8801613684254">01613684254</a>
-          <button data-copy="01613684254">Copy</button>
-        </li>
-        <li>
-          <span class="label">Discord</span>
-          <span class="value">xief1e</span>
-          <button data-copy="xief1e">Copy</button>
-        </li>
-      </ul>
-    </section>
+    <div>
+      <dt>Databases</dt>
+      <dd>Storing and querying data.</dd>
+    </div>
+  </dl>
+</section>
 
-    <footer>Ax!eL</footer>
-  </main>
+<section>
+  <h2>Contact</h2>
+
+  <ul class="contact">
+
+    <li>
+      <span class="label">Email</span>
+      <a class="value" href="mailto:4xiel95@gmail.com">4xiel95@gmail.com</a>
+      <button data-copy="4xiel95@gmail.com">Copy</button>
+    </li>
+
+    <li>
+      <span class="label">Phone</span>
+      <a class="value" href="tel:+8801613684254">01613684254</a>
+      <button data-copy="01613684254">Copy</button>
+    </li>
+
+    <li>
+      <span class="label">Discord</span>
+      <span class="value">xief1e</span>
+      <button data-copy="xief1e">Copy</button>
+    </li>
+
+  </ul>
+</section>
+
+<footer>Ax!eL</footer>
+
+</main>
+</div>
 
 <script>
-  // copy buttons
-  document.querySelectorAll('[data-copy]').forEach(button => {
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy);
-        button.textContent = 'Copied';
-      } catch (error) {
-        button.textContent = 'Couldn’t copy';
-      }
-      setTimeout(() => button.textContent = 'Copy', 1800);
-    });
+document.querySelectorAll('[data-copy]').forEach(button => {
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.textContent = 'Copied';
+    } catch (error) {
+      button.textContent = 'Couldn’t copy';
+    }
+
+    setTimeout(() => button.textContent = 'Copy', 1800);
   });
+});
 
-  // the lake
-  const lake = document.getElementById('lake');
-  const pen = lake.getContext('2d');
-  const prefersStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lake = document.getElementById('lake');
+const pen = lake.getContext('2d');
 
-  const CELL_W = 9;
-  const CELL_H = 16;
-  const RIPPLE_LIFE = 90; // in frames
+const prefersStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let width, height;
-  let ripples = [];
-  let frame = 0;
-  let lastTick = 0;
-  let onScreen = true;
+let CELL_W = 9;
+let CELL_H = 16;
+let fontSize = 13;
 
-  function resize() {
-    const sharpness = window.devicePixelRatio || 1;
-    width = lake.clientWidth;
-    height = lake.clientHeight;
-    lake.width = width * sharpness;
-    lake.height = height * sharpness;
-    pen.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+const RIPPLE_LIFE = 90;
+
+let width, height;
+let ripples = [];
+let frame = 0;
+let lastTick = 0;
+let onScreen = true;
+
+function resize() {
+  const sharpness = window.devicePixelRatio || 1;
+
+  width = lake.clientWidth;
+  height = lake.clientHeight;
+
+  const small = width < 520;
+
+  CELL_W = small ? 7 : 9;
+  CELL_H = small ? 13 : 16;
+  fontSize = small ? 10.5 : 13;
+
+  lake.width = width * sharpness;
+  lake.height = height * sharpness;
+
+  pen.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+
+  paint();
+}
+
+function rippleAt(x, y) {
+  let push = 0;
+
+  for (const ripple of ripples) {
+    const age = frame - ripple.born;
+
+    const fromRing =
+      Math.hypot(x - ripple.x, (y - ripple.y) * 2.2) - age * 3.5;
+
+    if (Math.abs(fromRing) < 22) {
+      push += (1 - age / RIPPLE_LIFE) * Math.cos(fromRing / 7);
+    }
+  }
+
+  return push;
+}
+
+function paint() {
+  const theme = getComputedStyle(document.documentElement);
+
+  const water = theme.getPropertyValue('--water');
+  const leaf = theme.getPropertyValue('--leaf');
+
+  ripples = ripples.filter(
+    ripple => frame - ripple.born < RIPPLE_LIFE
+  );
+
+  pen.clearRect(0, 0, width, height);
+
+  pen.font = fontSize + 'px "JetBrains Mono", ui-monospace, Menlo, monospace';
+
+  for (let row = 0; row * CELL_H < height; row++) {
+    for (let col = 0; col * CELL_W < width; col++) {
+
+      const x = col * CELL_W;
+      const y = row * CELL_H;
+
+      const swell =
+        Math.sin(col * 0.19 + frame * 0.035 + row * 0.9) +
+        Math.sin(col * 0.07 - frame * 0.022 + row * 2.3);
+
+      const push = rippleAt(x, y);
+      const level = swell + push * 2.5;
+
+      if (level < 0.35) continue;
+
+      pen.globalAlpha = Math.min(
+        1,
+        0.25 + (y / height) * 0.75
+      );
+
+      pen.fillStyle = Math.abs(push) > 0.4 ? leaf : water;
+
+      pen.fillText(
+        level > 2 ? '≈' :
+        level > 1.2 ? '~' :
+        level > 0.75 ? '-' : '.',
+        x,
+        y + CELL_H * 0.75
+      );
+    }
+  }
+
+  pen.globalAlpha = 1;
+}
+
+function animate(now) {
+  if (onScreen && now - lastTick > 33) {
+    lastTick = now;
+    frame++;
     paint();
   }
 
-  // how much the ripples push the water at one spot
-  function rippleAt(x, y) {
-    let push = 0;
-    for (const ripple of ripples) {
-      const age = frame - ripple.born;
-      // y is stretched so the rings look flat, like on real water
-      const fromRing = Math.hypot(x - ripple.x, (y - ripple.y) * 2.2) - age * 3.5;
-      if (Math.abs(fromRing) < 22) {
-        push += (1 - age / RIPPLE_LIFE) * Math.cos(fromRing / 7);
-      }
-    }
-    return push;
-  }
+  requestAnimationFrame(animate);
+}
 
-  function paint() {
-    const theme = getComputedStyle(document.documentElement);
-    const water = theme.getPropertyValue('--water');
-    const leaf = theme.getPropertyValue('--leaf');
+function addRipple(event) {
+  const box = lake.getBoundingClientRect();
 
-    ripples = ripples.filter(ripple => frame - ripple.born < RIPPLE_LIFE);
-    pen.clearRect(0, 0, width, height);
-    pen.font = '13px ui-monospace, Menlo, monospace';
+  const previous = ripples[ripples.length - 1];
 
-    for (let row = 0; row * CELL_H < height; row++) {
-      for (let col = 0; col * CELL_W < width; col++) {
-        const x = col * CELL_W;
-        const y = row * CELL_H;
+  if (
+    event.type === 'pointermove' &&
+    previous &&
+    frame - previous.born < 8
+  ) return;
 
-        // two slow waves moving against each other
-        const swell = Math.sin(col * 0.19 + frame * 0.035 + row * 0.9)
-                    + Math.sin(col * 0.07 - frame * 0.022 + row * 2.3);
-        const push = rippleAt(x, y);
-        const level = swell + push * 2.5;
+  ripples.push({
+    x: event.clientX - box.left,
+    y: event.clientY - box.top,
+    born: frame
+  });
 
-        if (level < 0.35) continue; // calm patch, leave it blank
+  if (ripples.length > 8) ripples.shift();
+}
 
-        pen.globalAlpha = Math.min(1, 0.25 + (y / height) * 0.75);
-        pen.fillStyle = Math.abs(push) > 0.4 ? leaf : water;
-        pen.fillText(level > 2 ? '≈' : level > 1.2 ? '~' : level > 0.75 ? '-' : '.', x, y + 12);
-      }
-    }
-    pen.globalAlpha = 1;
-  }
+lake.addEventListener('pointermove', addRipple);
+lake.addEventListener('pointerdown', addRipple);
 
-  function animate(now) {
-    if (onScreen && now - lastTick > 33) {
-      lastTick = now;
-      frame++;
-      paint();
-    }
-    requestAnimationFrame(animate);
-  }
+window.addEventListener('resize', resize);
 
-  function addRipple(event) {
-    const box = lake.getBoundingClientRect();
-    const previous = ripples[ripples.length - 1];
-    // don't flood the lake while the mouse is moving
-    if (event.type === 'pointermove' && previous && frame - previous.born < 8) return;
-    ripples.push({ x: event.clientX - box.left, y: event.clientY - box.top, born: frame });
-    if (ripples.length > 8) ripples.shift();
-  }
+new IntersectionObserver(([entry]) => {
+  onScreen = entry.isIntersecting;
+}).observe(lake);
 
-  lake.addEventListener('pointermove', addRipple);
-  lake.addEventListener('pointerdown', addRipple);
-  window.addEventListener('resize', resize);
-  new IntersectionObserver(([entry]) => onScreen = entry.isIntersecting).observe(lake);
+resize();
 
-  resize();
-  if (!prefersStill) requestAnimationFrame(animate);
+if (!prefersStill) {
+  requestAnimationFrame(animate);
+}
 </script>
+
+<script>
+(function () {
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const page = document.getElementById('page');
+  const glow = document.getElementById('pond');
+  const brush = glow.getContext('2d');
+
+  const SLOTS = 8;
+  const MAX_SHIFT = 22;
+  const LIFE = 2600;
+
+  const canBend = !/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+  let waves = [];
+  let running = false;
+
+  let lastX = -999;
+  let lastY = -999;
+
+  let filter, images, fades;
+
+  function drawSprite() {
+    const size = 256;
+
+    const art = document.createElement('canvas');
+
+    art.width = art.height = size;
+
+    const ctx = art.getContext('2d');
+
+    const pixels = ctx.createImageData(size, size);
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+
+        const dx = (x + 0.5 - size / 2) / (size / 2);
+        const dy = (y + 0.5 - size / 2) / (size / 2);
+
+        const r = Math.hypot(dx, dy);
+
+        const i = (y * size + x) * 4;
+
+        if (r >= 1 || r < 0.001) continue;
+
+        const swell =
+          Math.sin(r * Math.PI * 6) *
+          Math.pow(1 - r, 1.6) *
+          Math.min(1, r / 0.05);
+
+        const side = swell < 0 ? -1 : 1;
+
+        pixels.data[i] = 128 + 127 * side * (dx / r);
+        pixels.data[i + 1] = 128 + 127 * side * (dy / r);
+        pixels.data[i + 2] = 128;
+
+        pixels.data[i + 3] = Math.min(
+          255,
+          Math.abs(swell) * 255 * 1.6
+        );
+      }
+    }
+
+    ctx.putImageData(pixels, 0, 0);
+
+    return art.toDataURL();
+  }
+
+  function buildFilter() {
+    const sprite = drawSprite();
+
+    const svg = document.createElementNS(
+      'http://www.w3.org/2000/svg',
+      'svg'
+    );
+
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    svg.setAttribute('aria-hidden', 'true');
+
+    svg.style.position = 'absolute';
+
+    let markup =
+      '<filter id="water" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB" x="0" y="0" width="100" height="100">';
+
+    markup +=
+      '<feFlood flood-color="rgb(128,128,128)" result="calm"/>';
+
+    for (let i = 0; i < SLOTS; i++) {
+
+      markup +=
+        '<feImage href="' + sprite +
+        '" preserveAspectRatio="none" x="0" y="0" width="1" height="1" result="s' + i + '"/>';
+
+      markup +=
+        '<feComponentTransfer in="s' + i +
+        '" result="w' + i +
+        '"><feFuncA type="linear" slope="0"/></feComponentTransfer>';
+    }
+
+    markup += '<feMerge result="map"><feMergeNode in="calm"/>';
+
+    for (let i = 0; i < SLOTS; i++) {
+      markup += '<feMergeNode in="w' + i + '"/>';
+    }
+
+    markup += '</feMerge>';
+
+    markup +=
+      '<feDisplacementMap in="SourceGraphic" in2="map" scale="' +
+      MAX_SHIFT +
+      '" xChannelSelector="R" yChannelSelector="G"/>';
+
+    markup += '</filter>';
+
+    svg.innerHTML = markup;
+
+    document.body.appendChild(svg);
+
+    filter = svg.querySelector('filter');
+    images = Array.from(svg.querySelectorAll('feImage'));
+    fades = Array.from(svg.querySelectorAll('feFuncA'));
+  }
+
+  function fit() {
+    const sharpness = window.devicePixelRatio || 1;
+
+    glow.width = innerWidth * sharpness;
+    glow.height = innerHeight * sharpness;
+
+    brush.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+  }
+
+  function addWave(clientX, clientY, reach, strength, delay) {
+
+    const box = page.getBoundingClientRect();
+
+    waves.push({
+      x: clientX - box.left,
+      y: clientY - box.top,
+      reach,
+      strength,
+      born: performance.now() + delay
+    });
+
+    if (waves.length > SLOTS) waves.shift();
+
+    if (!running) {
+      running = true;
+      requestAnimationFrame(frame);
+    }
+  }
+
+  function frame(now) {
+
+    const box = page.getBoundingClientRect();
+
+    waves = waves.filter(
+      wave => now - wave.born < LIFE
+    );
+
+    brush.clearRect(0, 0, innerWidth, innerHeight);
+
+    brush.strokeStyle =
+      getComputedStyle(document.documentElement).getPropertyValue('--water');
+
+    for (let i = 0; i < SLOTS; i++) {
+
+      const wave = waves[i];
+
+      const age = wave ? (now - wave.born) / LIFE : -1;
+
+      if (!wave || age < 0) {
+        if (canBend) fades[i].setAttribute('slope', '0');
+        continue;
+      }
+
+      const reach =
+        wave.reach * (1 - Math.pow(1 - age, 2));
+
+      const rampUp = Math.min(1, age / 0.06);
+
+      const strength =
+        Math.min(
+          1,
+          wave.strength *
+          rampUp *
+          rampUp *
+          (3 - 2 * rampUp) *
+          Math.pow(1 - age, 1.5)
+        );
+
+      if (canBend) {
+
+        images[i].setAttribute('x', wave.x - reach);
+        images[i].setAttribute('y', wave.y - reach);
+
+        images[i].setAttribute(
+          'width',
+          Math.max(2, reach * 2)
+        );
+
+        images[i].setAttribute(
+          'height',
+          Math.max(2, reach * 2)
+        );
+
+        fades[i].setAttribute(
+          'slope',
+          strength.toFixed(3)
+        );
+      }
+
+      const cx = wave.x + box.left;
+      const cy = wave.y + box.top;
+
+      brush.globalAlpha = strength * (canBend ? 0.16 : 0.45);
+
+      brush.lineWidth = 2.5 * (1 - age) + 0.6;
+
+      brush.beginPath();
+      brush.arc(cx, cy, reach * 0.9, 0, Math.PI * 2);
+      brush.stroke();
+
+      brush.globalAlpha *= 0.5;
+
+      brush.beginPath();
+      brush.arc(cx, cy, reach * 0.55, 0, Math.PI * 2);
+      brush.stroke();
+    }
+
+    if (canBend) {
+
+      filter.setAttribute('x', -box.left);
+      filter.setAttribute('y', -box.top);
+
+      filter.setAttribute('width', innerWidth);
+      filter.setAttribute('height', innerHeight);
+
+      page.style.filter = waves.length ? 'url(#water)' : '';
+    }
+
+    if (waves.length) {
+      requestAnimationFrame(frame);
+    } else {
+      running = false;
+      brush.clearRect(0, 0, innerWidth, innerHeight);
+    }
+  }
+
+  addEventListener('pointerdown', event => {
+
+    if (event.target.closest('#lake')) return;
+
+    addWave(event.clientX, event.clientY, 300, 1, 0);
+    addWave(event.clientX, event.clientY, 220, 0.6, 140);
+
+  });
+
+  addEventListener('pointermove', event => {
+
+    if (event.target.closest('#lake')) return;
+
+    if (
+      Math.hypot(event.clientX - lastX, event.clientY - lastY) < 36
+    ) return;
+
+    lastX = event.clientX;
+    lastY = event.clientY;
+
+    addWave(event.clientX, event.clientY, 150, 0.5, 0);
+
+  });
+
+  addEventListener('resize', fit);
+
+  if (canBend) buildFilter();
+
+  fit();
+
+})();
+</script>
+
+<script>
+(function () {
+
+  const line = document.querySelector('.hello');
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const text = line.textContent.trim();
+
+  line.style.minHeight = line.offsetHeight + 'px';
+
+  line.textContent = '';
+
+  const caret = document.createElement('span');
+
+  caret.className = 'caret';
+
+  line.appendChild(caret);
+
+  let typed = 0;
+
+  function typeNext() {
+
+    if (typed >= text.length) return;
+
+    caret.before(text[typed++]);
+
+    const pause =
+      /[,.]/.test(text[typed - 1])
+        ? 260
+        : 28 + Math.random() * 50;
+
+    setTimeout(typeNext, pause);
+  }
+
+  setTimeout(typeNext, 600);
+
+})();
+</script>
+
+<script>
+(function () {
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.getElementById('leaves');
+  const ctx = canvas.getContext('2d');
+
+  const glyphs = [',', ';', '*', '"', '`', '%'];
+
+  let w, h, leaves = [];
+
+  let before = performance.now();
+
+  function newLeaf(anywhere) {
+
+    return {
+      x: Math.random() * w,
+      y: anywhere ? Math.random() * h : -20,
+      size: 11 + Math.random() * 8,
+      fall: 0.22 + Math.random() * 0.4,
+      sway: 18 + Math.random() * 30,
+      phase: Math.random() * Math.PI * 2,
+      pace: 0.0005 + Math.random() * 0.0008,
+      glyph: glyphs[Math.floor(Math.random() * glyphs.length)]
+    };
+  }
+
+  function fit() {
+
+    const sharpness = window.devicePixelRatio || 1;
+
+    w = innerWidth;
+    h = innerHeight;
+
+    canvas.width = w * sharpness;
+    canvas.height = h * sharpness;
+
+    ctx.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+
+    const count = w < 600 ? 9 : 18;
+
+    while (leaves.length < count) {
+      leaves.push(newLeaf(true));
+    }
+
+    leaves.length = count;
+  }
+
+  function drift(now) {
+
+    const step = Math.min(50, now - before) / 16;
+
+    before = now;
+
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.fillStyle =
+      getComputedStyle(document.documentElement).getPropertyValue('--leaf');
+
+    for (let i = 0; i < leaves.length; i++) {
+
+      const leaf = leaves[i];
+
+      leaf.y += leaf.fall * step;
+
+      if (leaf.y > h + 20) {
+        leaves[i] = newLeaf(false);
+      }
+
+      ctx.globalAlpha = 0.45;
+
+      ctx.font =
+        leaf.size + 'px "JetBrains Mono", ui-monospace, monospace';
+
+      ctx.fillText(
+        leaf.glyph,
+        leaf.x + Math.sin(now * leaf.pace + leaf.phase) * leaf.sway,
+        leaf.y
+      );
+    }
+
+    requestAnimationFrame(drift);
+  }
+
+  addEventListener('resize', fit);
+
+  fit();
+
+  requestAnimationFrame(drift);
+
+})();
+</script>
+
 </body>
 </html>
